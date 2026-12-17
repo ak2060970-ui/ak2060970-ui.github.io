@@ -1,0 +1,40 @@
+name: Deploy Webisite
+
+on:
+  push:
+    branches:
+      - master
+
+concurrency:
+  group: nextjs-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+
+    env:
+      NODE_ENV: production
+
+    steps:
+      # 1️⃣ Checkout private repository
+      - name: Checkout source code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      # 6️⃣ Deploy to Ubuntu server via SSH
+      - name: Deploy to production server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_IP }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_SECRET_KEY }}
+          port: 1028
+          script: |
+            set -e
+            git config --global --add safe.directory ${{ secrets.SERVER_DIRECTORY }}
+            cd ${{ secrets.SERVER_DIRECTORY }}
+            git fetch origin
+            git reset --hard origin/master
