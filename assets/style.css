@@ -873,15 +873,12 @@ section { padding-block: 76px; }
 .rates { width: 100%; border-collapse: collapse; text-align: left; }
 .rates th, .rates td { padding: 14px 18px; border-top: 1px solid var(--line); vertical-align: top; }
 .rates thead th { border-top: 0; background: var(--tint); font-size: 14px; }
+.rates small { display: block; margin-top: 4px; font-size: 13px; font-weight: 400; color: var(--ink-2); }
 .rates td:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
 .guide .ticks { margin: 0 0 22px; }
 .callout { margin-top: 36px; padding: 24px; background: var(--tint); border: 1px solid var(--line); border-radius: 18px; }
 .callout h2 { margin: 0 0 8px; font-size: 20px; }
 .callout p { margin: 0; }
-.calc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 24px; }
-.calc label { display: grid; gap: 6px; font-weight: 600; font-size: 15px; }
-.calc input { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
-.calc input:focus-visible { outline: 3px solid var(--cyan); outline-offset: 1px; }
 @media (max-width: 600px) {
   .guide .h2 { margin-top: 36px; }
   .rates th, .rates td { padding: 11px 10px; font-size: 14px; }
