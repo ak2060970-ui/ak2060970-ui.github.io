@@ -147,8 +147,9 @@
     whitelabel: 'Hi, I want to know about the white-label program.',
     reseller: 'Hi, I want to become a Simple Floww reseller.',
     partner: 'Hi, I want to know about your partner programs.',
+    enterprise: 'Hi, I want to know about the Enterprise plan.',
   };
-  if (intros[topic]) document.getElementById('f-ind').value = 'Marketing agency';
+  if (intros[topic] && topic !== 'enterprise') document.getElementById('f-ind').value = 'Marketing agency';
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
