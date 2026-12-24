@@ -5,4 +5,4 @@ Disallow: /login/
 Disallow: /signup/
 Disallow: /helpdesk/
 
-Sitemap: https://simplefloww.com/sitemap.xml
+Sitemap: https://www.simplefloww.com/sitemap.xml
