@@ -81,7 +81,8 @@
       if (e.target.matches('[data-count]')) countUp(e.target);
       io.unobserve(e.target);
     });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  // Threshold 0: a block taller than the screen (long legal pages) never reaches a % threshold and would stay hidden.
+  }, { threshold: 0, rootMargin: '0px 0px -80px 0px' });
   targets.forEach((el) => io.observe(el));
 
   // 2. Count numbers up from zero (2,000+, broadcast stats).
